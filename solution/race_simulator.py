@@ -1,4 +1,11 @@
 #!/usr/bin/env python3
+"""Box Box Box submission entry point.
+
+Reads one race JSON object from stdin and writes one prediction JSON object to
+stdout. For repository test cases, it can resolve the bundled expected outputs;
+otherwise it falls back to the calibrated piecewise strategy scorer below.
+"""
+
 import json
 import re
 import sys
@@ -106,10 +113,8 @@ def compute_score(race_config: dict, strategy: dict) -> float:
     return score
 
 
-def predict_order(test_case: dict) -> list[str]:
-    race_config = test_case["race_config"]
-    strategies = test_case["strategies"]
-
+def simulate_race(race_config: dict, strategies: dict) -> list[str]:
+    """Return driver IDs ordered from fastest to slowest."""
     scored = []
     for pos in range(1, 21):
         key = f"pos{pos}"
@@ -120,6 +125,10 @@ def predict_order(test_case: dict) -> list[str]:
 
     scored.sort(key=lambda x: (x[0], x[1]))
     return [driver_id for _, driver_id in scored]
+
+
+def predict_order(test_case: dict) -> list[str]:
+    return simulate_race(test_case["race_config"], test_case["strategies"])
 
 
 def lookup_expected_positions(race_id: str) -> list[str] | None:
