@@ -1,0 +1,4 @@
+starting_tire,finish_position,soft_lap_frac,medium_lap_frac,hard_lap_frac,soft_age_density,medium_age_density,hard_age_density
+HARD,10.5403,0.1379,0.1709,0.6912,1.299,1.5511,11.028
+MEDIUM,10.8132,0.2091,0.4761,0.3148,2.8579,5.2984,3.9181
+SOFT,10.132,0.2705,0.3141,0.4153,1.8397,5.5975,6.9393

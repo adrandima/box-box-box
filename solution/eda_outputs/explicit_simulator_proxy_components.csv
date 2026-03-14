@@ -1,0 +1,10 @@
+component,value
+pit coefficient,0.14325737348502468
+soft pace offset vs hard (per lap),-0.5851066462739575
+medium pace offset vs hard (per lap),-0.5437734472558508
+soft degradation (per age unit),3.0432754663074766
+medium degradation (per age unit),1.7406619717996026
+hard degradation (per age unit),0.07557829744582328
+soft temp interaction,1.1645792801470638e-05
+medium temp interaction,1.325062769475266e-05
+hard temp interaction,-1.0763563414909318e-05
